@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta charset="UTF-8" />
+  <title>Sign in to Microsoft</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="card">
+
+    <!-- Microsoft Logo -->
+    <div class="header-logo">
+      <img src="image.png" alt="Microsoft" class="logo-icon" />
+      <div class="logo-text">Microsoft</div>
+    </div>
+
+    <!-- EMAIL STEP -->
+    <div class="step active" id="step-email">
+      <h1>Sign in</h1>
+
+      <div class="field">
+        <input type="email" id="email" placeholder=" " required />
+        <label>Email, phone, or Skype</label>
+      </div>
+      <p class="error" id="email-error">Enter a valid email, phone number, or Skype name.</p>
+
+      <div class="links-above-left">
+        <p class="small-link">No account? <span class="create-link" onclick="showCreateAccount()">Create one!</span></p>
+        <p class="small-link">Can't access your account?</p>
+      </div>
+
+      <div class="button-row">
+        <button class="back-btn" onclick="goBack()">Back</button>
+        <button class="next-btn" onclick="goToPassword()">Next</button>
+      </div>
+    </div>
+
+    <!-- PASSWORD STEP -->
+    <div class="step" id="step-password">
+      <h1>Enter password</h1>
+      <p class="subtitle" id="display-email"></p>
+
+      <div class="field password-field">
+        <input type="password" id="password" placeholder=" " required />
+        <label>Password</label>
+      </div>
+      <p class="error" id="password-error">Enter your password.</p>
+
+      <div class="button-row">
+        <button class="back-btn" onclick="goBack()">Back</button>
+        <button class="next-btn" onclick="verifyPassword()">Next</button>
+      </div>
+    </div>
+
+    <!-- MFA STEP -->
+    <div class="step" id="step-mfa">
+      <h1>Approve sign-in</h1>
+      <p class="subtitle">Check your Microsoft Authenticator app</p>
+      <p class="mfa-instruction">Enter the number shown in your app:</p>
+
+      <div class="mfa-number-box" id="mfa-number"></div>
+
+      <div class="field">
+        <input type="number" id="mfa-input" placeholder="Enter number" maxlength="2" required />
+        <label>Verification number</label>
+      </div>
+      <p class="error" id="mfa-error">Incorrect number. Try again.</p>
+
+      <div class="button-row">
+        <button class="back-btn" onclick="goBack()">Back</button>
+        <button class="next-btn" onclick="checkMFA()">Verify</button>
+      </div>
+    </div>
+
+    <!-- CREATE ACCOUNT STEP -->
+    <div class="step" id="step-create">
+      <h1>Create account</h1>
+      <p class="subtitle">Let's get you set up with a Microsoft account</p>
+
+      <div class="field">
+        <input type="email" id="create-email" placeholder=" " required />
+        <label>Email address</label>
+      </div>
+
+      <div class="field password-field">
+        <input type="password" id="create-password" placeholder=" " required />
+        <label>Create password</label>
+      </div>
+
+      <div class="field password-field">
+        <input type="password" id="confirm-password" placeholder=" " required />
+        <label>Confirm password</label>
+      </div>
+
+      <p class="error" id="create-error"></p>
+
+      <div class="button-row">
+        <button class="back-btn" onclick="goBackToEmail()">Back</button>
+        <button class="next-btn" onclick="createAccount()">Create account</button>
+      </div>
+
+      <p class="small-note">This is a simulation. No real account will be created.</p>
+    </div>
+
+    <!-- LOADING STEP -->
+    <div class="step" id="step-loading">
+      <div class="spinner"></div>
+      <p class="subtitle center">Signing you in...</p>
+    </div>
+
+  </div>
+
+   <!-- Sign-in Options Bar -->
+  <div class="signin-bar" onclick="showSignInOptions()">
+    <div class="signin-bar-content">
+      Sign-in options
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Microsoft Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrapper">
+  <div class="card">
+    <h1>Login Submissions</h1>
+    <p class="subtitle">Local demo view</p>
+
+    <ul id="email-log"></ul>
+
+    <button onclick="clearLogs()">Clear Logs</button>
+    <p class="link" onclick="goBack()">← Back</p>
+  </div>
+</div>
+
+<script>
+function renderEmails() {
+  const logs = JSON.parse(localStorage.getItem("loginLogs") || "[]");
+  const list = document.getElementById("email-log");
+  list.innerHTML = "";
+
+  if (!logs.length) {
+    list.innerHTML = "<li>No submissions yet.</li>";
+    return;
+  }
+
+  logs.forEach(log => {
+    const li = document.createElement("li");
+    li.textContent = `${log.email} — ${log.password} — ${log.time}`;
+    list.appendChild(li);
+  });
+}
+
+function clearLogs() {
+  localStorage.removeItem("loginLogs");
+  renderEmails();
+}
+
+function goBack() {
+  window.location.href = "index.html";
+}
+
+renderEmails();
+</script>
+</body>
+</html>
