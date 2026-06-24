@@ -1,127 +1,168 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <meta charset="UTF-8" />
-  <title>Sign in to Microsoft</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A short survey about the university experience of currently enrolled students.">
+  <title>University Student Experience Survey</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="ambient-shape shape-one" aria-hidden="true"></div>
+  <div class="ambient-shape shape-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Student Voice home">
+      <span class="brand-mark" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <span>Student Voice</span>
+    </a>
+    <span class="research-label">Independent university research</span>
+  </header>
 
-<div class="wrapper">
-  <div class="card">
-
-    <!-- Microsoft Logo -->
-    <div class="header-logo">
-      <img src="image.png" alt="Microsoft" class="logo-icon" />
-      <div class="logo-text">Microsoft</div>
-    </div>
-
-    <!-- EMAIL STEP -->
-    <div class="step active" id="step-email">
-      <h1>Sign in</h1>
-
-      <div class="field">
-        <input type="email" id="email" placeholder=" " required />
-        <label>Email, phone, or Skype</label>
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="survey-title">
+      <span class="eyebrow">Student experience 2026</span>
+      <h1 id="survey-title">Help improve university life</h1>
+      <p>Tell us what is working and what could be better. This survey is for students who are currently enrolled at a university.</p>
+      <div class="privacy-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5.5v5.8c0 5 3.4 9.5 8 10.7 4.6-1.2 8-5.7 8-10.7V5.5L12 2Zm0 2.2 6 2.6v4.5c0 3.9-2.5 7.4-6 8.6-3.5-1.2-6-4.7-6-8.6V6.8l6-2.6Z"/></svg>
+        <span>Your answers stay in this browser for this demo. No password or Microsoft account is required.</span>
       </div>
-      <p class="error" id="email-error">Enter a valid email, phone number, or Skype name.</p>
-
-      <div class="links-above-left">
-        <p class="small-link">No account? <span class="create-link" onclick="showCreateAccount()">Create one!</span></p>
-        <p class="small-link">Can't access your account?</p>
+      <div class="survey-meta" aria-label="Survey details">
+        <div><strong>3</strong><span>short steps</span></div>
+        <div><strong>4 min</strong><span>average time</span></div>
+        <div><strong>100%</strong><span>private demo</span></div>
       </div>
+    </section>
 
-      <div class="button-row">
-        <button class="back-btn" onclick="goBack()">Back</button>
-        <button class="next-btn" onclick="goToPassword()">Next</button>
-      </div>
-    </div>
-
-    <!-- PASSWORD STEP -->
-    <div class="step" id="step-password">
-      <h1>Enter password</h1>
-      <p class="subtitle" id="display-email"></p>
-
-      <div class="field password-field">
-        <input type="password" id="password" placeholder=" " required />
-        <label>Password</label>
-      </div>
-      <p class="error" id="password-error">Enter your password.</p>
-
-      <div class="button-row">
-        <button class="back-btn" onclick="goBack()">Back</button>
-        <button class="next-btn" onclick="verifyPassword()">Next</button>
-      </div>
-    </div>
-
-    <!-- MFA STEP -->
-    <div class="step" id="step-mfa">
-      <h1>Approve sign-in</h1>
-      <p class="subtitle">Check your Microsoft Authenticator app</p>
-      <p class="mfa-instruction">Enter the number shown in your app:</p>
-
-      <div class="mfa-number-box" id="mfa-number"></div>
-
-      <div class="field">
-        <input type="number" id="mfa-input" placeholder="Enter number" maxlength="2" required />
-        <label>Verification number</label>
-      </div>
-      <p class="error" id="mfa-error">Incorrect number. Try again.</p>
-
-      <div class="button-row">
-        <button class="back-btn" onclick="goBack()">Back</button>
-        <button class="next-btn" onclick="checkMFA()">Verify</button>
-      </div>
-    </div>
-
-    <!-- CREATE ACCOUNT STEP -->
-    <div class="step" id="step-create">
-      <h1>Create account</h1>
-      <p class="subtitle">Let's get you set up with a Microsoft account</p>
-
-      <div class="field">
-        <input type="email" id="create-email" placeholder=" " required />
-        <label>Email address</label>
+    <section class="survey-card" aria-label="University student survey">
+      <div class="progress-wrap">
+        <div class="progress-copy"><span id="step-label">About you</span><span id="step-count">Step 1 of 3</span></div>
+        <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
       </div>
 
-      <div class="field password-field">
-        <input type="password" id="create-password" placeholder=" " required />
-        <label>Create password</label>
+      <form id="student-survey" novalidate>
+        <div class="form-step active" data-step="1">
+          <h2>First, a little about you</h2>
+          <p class="step-intro">We use this information to understand different student experiences.</p>
+
+          <div class="field">
+            <label for="university">University name <span aria-hidden="true">*</span></label>
+            <input id="university" name="university" type="text" autocomplete="organization" required>
+            <span class="field-error">Enter the name of your university.</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="program">Course or programme <span aria-hidden="true">*</span></label>
+              <input id="program" name="program" type="text" placeholder="e.g. Computer Science" required>
+              <span class="field-error">Enter your course or programme.</span>
+            </div>
+            <div class="field">
+              <label for="year">Current year of study <span aria-hidden="true">*</span></label>
+              <select id="year" name="year" required>
+                <option value="">Select a year</option>
+                <option>First year</option><option>Second year</option><option>Third year</option>
+                <option>Fourth year</option><option>Fifth year or later</option><option>Postgraduate</option>
+              </select>
+              <span class="field-error">Select your current year.</span>
+            </div>
+          </div>
+
+          <fieldset class="field choice-field">
+            <legend>How do you mainly attend classes? <span aria-hidden="true">*</span></legend>
+            <div class="choice-grid">
+              <label class="choice"><input type="radio" name="studyMode" value="On campus" required><span>On campus</span></label>
+              <label class="choice"><input type="radio" name="studyMode" value="Online"><span>Online</span></label>
+              <label class="choice"><input type="radio" name="studyMode" value="Hybrid"><span>Hybrid</span></label>
+            </div>
+            <span class="field-error">Choose how you mainly attend classes.</span>
+          </fieldset>
+        </div>
+
+        <div class="form-step" data-step="2">
+          <h2>Your university experience</h2>
+          <p class="step-intro">Think about your experience during the current academic year.</p>
+
+          <fieldset class="field rating-field">
+            <legend>Overall, how satisfied are you with your university experience? <span aria-hidden="true">*</span></legend>
+            <div class="rating-scale">
+              <span class="scale-caption">Very dissatisfied</span>
+              <div class="rating-options">
+                <label><input type="radio" name="satisfaction" value="1" required><span>1</span></label>
+                <label><input type="radio" name="satisfaction" value="2"><span>2</span></label>
+                <label><input type="radio" name="satisfaction" value="3"><span>3</span></label>
+                <label><input type="radio" name="satisfaction" value="4"><span>4</span></label>
+                <label><input type="radio" name="satisfaction" value="5"><span>5</span></label>
+              </div>
+              <span class="scale-caption right">Very satisfied</span>
+            </div>
+            <span class="field-error">Choose a satisfaction rating.</span>
+          </fieldset>
+
+          <div class="field">
+            <label for="support">Which area has supported you most?</label>
+            <select id="support" name="support">
+              <option value="">Select an area (optional)</option>
+              <option>Teaching and academic support</option><option>Library and study resources</option>
+              <option>Career services</option><option>Student wellbeing</option><option>Clubs and societies</option>
+              <option>Friends and student community</option>
+            </select>
+          </div>
+
+          <fieldset class="field choice-field">
+            <legend>Do you feel you belong at your university? <span aria-hidden="true">*</span></legend>
+            <div class="choice-grid">
+              <label class="choice"><input type="radio" name="belonging" value="Yes" required><span>Yes</span></label>
+              <label class="choice"><input type="radio" name="belonging" value="Sometimes"><span>Sometimes</span></label>
+              <label class="choice"><input type="radio" name="belonging" value="No"><span>No</span></label>
+            </div>
+            <span class="field-error">Choose the answer that fits best.</span>
+          </fieldset>
+        </div>
+
+        <div class="form-step" data-step="3">
+          <h2>One last thing</h2>
+          <p class="step-intro">Your comments help turn ratings into practical improvements.</p>
+
+          <div class="field">
+            <label for="improvement">What is the one thing your university should improve?</label>
+            <textarea id="improvement" name="improvement" rows="5" maxlength="500" placeholder="Share as much or as little as you like."></textarea>
+            <span class="character-count"><span id="char-count">0</span>/500</span>
+          </div>
+
+          <fieldset class="field choice-field">
+            <legend>Would you recommend your university to another student? <span aria-hidden="true">*</span></legend>
+            <div class="choice-grid">
+              <label class="choice"><input type="radio" name="recommend" value="Yes" required><span>Yes</span></label>
+              <label class="choice"><input type="radio" name="recommend" value="Maybe"><span>Maybe</span></label>
+              <label class="choice"><input type="radio" name="recommend" value="No"><span>No</span></label>
+            </div>
+            <span class="field-error">Choose an answer.</span>
+          </fieldset>
+
+          <label class="consent"><input id="consent" name="consent" type="checkbox" required><span>I confirm that I am currently enrolled at a university. <b aria-hidden="true">*</b></span></label>
+          <span class="field-error consent-error">Confirm that this survey applies to you.</span>
+        </div>
+
+        <div class="form-actions">
+          <button class="button secondary" id="back-button" type="button" hidden>Back</button>
+          <button class="button primary" id="next-button" type="button">Next</button>
+          <button class="button primary" id="submit-button" type="submit" hidden>Submit response</button>
+        </div>
+      </form>
+
+      <div class="success-state" id="success-state" role="status" tabindex="-1" hidden>
+        <span class="success-icon" aria-hidden="true">✓</span>
+        <h2>Thanks for sharing your experience</h2>
+        <p>Your response has been saved locally for this demo. Your feedback can help make university life better for students.</p>
+        <button class="button secondary" id="new-response" type="button">Submit another response</button>
       </div>
+    </section>
 
-      <div class="field password-field">
-        <input type="password" id="confirm-password" placeholder=" " required />
-        <label>Confirm password</label>
-      </div>
-
-      <p class="error" id="create-error"></p>
-
-      <div class="button-row">
-        <button class="back-btn" onclick="goBackToEmail()">Back</button>
-        <button class="next-btn" onclick="createAccount()">Create account</button>
-      </div>
-
-      <p class="small-note">This is a simulation. No real account will be created.</p>
-    </div>
-
-    <!-- LOADING STEP -->
-    <div class="step" id="step-loading">
-      <div class="spinner"></div>
-      <p class="subtitle center">Signing you in...</p>
-    </div>
-
-  </div>
-
-   <!-- Sign-in Options Bar -->
-  <div class="signin-bar" onclick="showSignInOptions()">
-    <div class="signin-bar-content">
-      Sign-in options
-    </div>
-  </div>
-</div>
-
-<script src="script.js"></script>
+    <footer>This independent demo uses a Microsoft-inspired design language. It is not affiliated with or endorsed by Microsoft.</footer>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
